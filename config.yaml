@@ -1,0 +1,92 @@
+# Project configuration for Geo-Coded Image Interpretation for Watershed Development
+# All file paths, label sets, thresholds, and scoring weights live here so code
+# stays reusable across study areas without hardcoding paths.
+
+paths:
+  photos_geojson: "data/photos.geojson"
+  photos_dir: "data/raw/photos"
+  samples_csv: "data/samples.csv"
+  predictions_csv: "data/predictions.csv"
+  flags_csv: "data/flags.csv"
+  watershed_geojson: "data/watershed.geojson"
+  drainage_geojson: "data/drainage.geojson"
+  processed_dir: "data/processed"
+  enhanced_dir: "data/processed/enhanced"
+  models_dir: "models"
+  structure_model: "models/structure_mobilenetv2.keras"
+  condition_model: "models/condition_mobilenetv2.keras"
+  reports_dir: "reports"
+  overlays_dir: "src/dashboard/static/overlays"
+  rasters:
+    ndvi: "data/processed/ndvi_latest.tif"
+    ndwi: "data/processed/ndwi_latest.tif"
+    mndwi: "data/processed/mndwi_latest.tif"
+    landuse: "data/processed/landuse.tif"
+    ndvi_change: "data/processed/ndvi_change.tif"
+    ndwi_change: "data/processed/ndwi_change.tif"
+    rgb_nir_scene: "data/processed/s2_rgbnir_clipped.tif"
+
+labels:
+  structure:
+    - "check_dam"
+    - "farm_pond"
+    - "trench"
+    - "drainage_line"
+    - "other"
+  condition:
+    - "intact"
+    - "damaged"
+    - "silted"
+  landuse:
+    - "water"
+    - "vegetation"
+    - "crop_or_open"
+    - "built_up"
+    - "barren"
+
+model:
+  image_size: [224, 224]
+  batch_size: 16
+  test_size: 0.3
+  n_cv_splits: 3
+  random_state: 42
+  min_samples_per_class: 30
+  epochs_frozen: 5
+  epochs_finetune: 5
+  fine_tune_at: 100
+  learning_rate_frozen: 0.001
+  learning_rate_finetune: 0.00001
+
+flags:
+  low_confidence_threshold: 0.60
+  water_structures:
+    - "check_dam"
+    - "farm_pond"
+  water_min_ndwi: 0.05
+  water_min_mndwi: 0.05
+  vegetation_structures:
+    - "trench"
+    - "drainage_line"
+  vegetation_min_ndvi: 0.20
+  silted_or_damaged_conditions:
+    - "silted"
+    - "damaged"
+  min_expected_change_for_degraded: 0.05
+  large_change_threshold: 0.15
+
+dashboard:
+  host: "127.0.0.1"
+  port: 5000
+  scoring:
+    flag_weight: 3.0
+    damaged_weight: 2.5
+    silted_weight: 2.0
+    low_confidence_threshold: 0.60
+    low_confidence_weight: 1.5
+    large_change_threshold: 0.15
+    large_change_weight: 1.5
+
+enhance:
+  scale_factor: 4
+  model_name: "SEN2SR"
+  allow_index_computation: false

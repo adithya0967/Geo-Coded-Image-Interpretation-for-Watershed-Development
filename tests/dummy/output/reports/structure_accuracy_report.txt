@@ -1,0 +1,26 @@
+*** DUMMY TEST OUTPUT ONLY - DO NOT REPORT AS REAL PROJECT ACCURACY ***
+
+Classifier: structure
+Test sites (held out): site_01, site_02
+Test photo count: 8
+Unseen-site accuracy: 0.1250
+
+Class counts (all labelled photos):
+  - check_dam: 5
+  - farm_pond: 5
+  - trench: 5
+  - drainage_line: 5
+  - other: 4
+
+Classification report:
+               precision    recall  f1-score   support
+
+    check_dam       0.50      0.50      0.50         2
+    farm_pond       0.00      0.00      0.00         2
+       trench       0.00      0.00      0.00         1
+drainage_line       0.00      0.00      0.00         1
+        other       0.00      0.00      0.00         2
+
+     accuracy                           0.12         8
+    macro avg       0.10      0.10      0.10         8
+ weighted avg       0.12      0.12      0.12         8

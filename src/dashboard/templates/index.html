@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watershed Geo-Coded Photo Dashboard</title>
+  <link rel="icon" href="data:," />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 {
+      font-size: 1.05rem;
+      margin: 0;
+      font-weight: 600;
+    }
+    .badge-dummy {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-left: 10px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #0369a1; }
+    .btn-secondary { background: #334155; }
+    .btn-secondary:hover { background: #475569; }
+    .status-banner {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #fde68a;
+      display: none;
+    }
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      min-height: 0;
+    }
+    .sidebar {
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    .card h2 {
+      font-size: 0.92rem;
+      margin: 0 0 8px 0;
+      color: #1e293b;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .stat-box {
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 6px;
+    }
+    .stat-num { font-size: 1.1rem; font-weight: 700; color: #0f172a; }
+    .stat-lbl { font-size: 0.72rem; color: #475569; }
+    .toggle-list label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .toggle-list label.disabled {
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid #334155;
+    }
+    .ranked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .rank-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-size: 0.82rem;
+    }
+    .rank-item:hover { background: #f1f5f9; }
+    .rank-item.flagged { border-left: 4px solid #dc2626; }
+    .rank-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .flag-pill {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+    }
+    .popup-box {
+      max-width: 270px;
+      font-size: 0.82rem;
+      line-height: 1.38;
+    }
+    .popup-box img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .popup-flag {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 5px 7px;
+      border-radius: 5px;
+      margin-top: 6px;
+    }
+    .popup-ok {
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 7px;
+      border-radius: 5px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .rule-text {
+      font-size: 0.78rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+    #export-status {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; grid-template-rows: 360px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="display:inline;">Watershed Geo-Coded Photo Dashboard</h1>
+      <span id="dummy-badge" class="badge-dummy" style="display:none;">DUMMY DATA ONLY</span>
+    </div>
+    <div class="header-actions">
+      <span id="export-status"></span>
+      <button id="btn-export-maps" class="btn btn-secondary" type="button">Export Thematic Maps (PNG)</button>
+      <a class="btn" href="/report/top10.pdf" target="_blank" rel="noopener">Top 10 PDF Report</a>
+    </div>
+  </header>
+
+  <div id="status-banner" class="status-banner"></div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Summary</h2>
+        <div class="summary-grid">
+          <div class="stat-box"><div id="stat-photos" class="stat-num">0</div><div class="stat-lbl">Photos</div></div>
+          <div class="stat-box"><div id="stat-sites" class="stat-num">0</div><div class="stat-lbl">Sites</div></div>
+          <div class="stat-box"><div id="stat-flagged" class="stat-num">0</div><div class="stat-lbl">Flagged</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Color Markers By</h2>
+        <div class="toggle-list">
+          <label><input type="radio" name="color-mode" value="structure" checked /> Structure Type</label>
+          <label><input type="radio" name="color-mode" value="condition" /> Condition</label>
+        </div>
+        <div id="marker-legend" class="legend-items"></div>
+      </section>
+
+      <section class="card">
+        <h2>Map &amp; Thematic Layers</h2>
+        <div id="layer-toggles" class="toggle-list">
+          <label><input type="checkbox" id="toggle-watershed" checked /> Watershed Boundary</label>
+          <label><input type="checkbox" id="toggle-drainage" checked /> Drainage Network</label>
+          <label><input type="checkbox" id="toggle-interventions" checked /> Interventions (Photo Markers)</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Sites to Inspect First</h2>
+        <div id="ranked-list" class="ranked-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>Priority Scoring Rule</h2>
+        <div id="scoring-rule-text" class="rule-text">Loading scoring rule...</div>
+      </section>
+    </aside>
+
+    <main id="map"></main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const STRUCTURE_COLORS = {
+      check_dam: "#1f78b4",
+      farm_pond: "#00acc1",
+      trench: "#ff7f00",
+      drainage_line: "#33a02c",
+      other: "#7570b3",
+      unknown: "#64748b"
+    };
+
+    const CONDITION_COLORS = {
+      intact: "#16a34a",
+      silted: "#d97706",
+      damaged: "#dc2626",
+      unknown: "#64748b"
+    };
+
+    function escapeHtml(raw) {
+      if (raw === null || raw === undefined) return "";
+      return String(raw)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtNum(val) {
+      return (val === null || val === undefined || Number.isNaN(Number(val)))
+        ? "N/A"
+        : Number(val).toFixed(2);
+    }
+
+    let map = null;
+    let watershedLayer = null;
+    let drainageLayer = null;
+    let markersLayer = null;
+    const overlayLayers = {};
+    const markerById = {};
+    let currentData = null;
+    let currentColorMode = "structure";
+
+    function renderLegend(mode) {
+      const container = document.getElementById("marker-legend");
+      const palette = mode === "structure" ? STRUCTURE_COLORS : CONDITION_COLORS;
+      container.innerHTML = Object.entries(palette)
+        .map(([label, color]) =>
+          `<span class="legend-chip"><span class="swatch" style="background:${color};"></span>${escapeHtml(label)}</span>`
+        )
+        .join("");
+    }
+
+    function markerColor(rec, mode) {
+      if (mode === "structure") {
+        const key = rec.pred_structure || rec.hand_structure || "unknown";
+        return STRUCTURE_COLORS[key] || STRUCTURE_COLORS.unknown;
+      }
+      const key = rec.pred_condition || rec.hand_condition || "unknown";
+      return CONDITION_COLORS[key] || CONDITION_COLORS.unknown;
+    }
+
+    function buildPopupHtml(rec) {
+      const structLabel = rec.pred_structure || rec.hand_structure || "N/A";
+      const condLabel = rec.pred_condition || rec.hand_condition || "N/A";
+      const imgTag = rec.photo_url
+        ? `<img src="${escapeHtml(rec.photo_url)}" alt="${escapeHtml(rec.photo_id)}" />`
+        : `<div style="color:#64748b;margin-bottom:6px;">Photo file unavailable</div>`;
+      const flagBlock = rec.is_flagged
+        ? `<div class="popup-flag"><strong>Flagged:</strong><br/>${rec.flags.map(escapeHtml).join("<br/>")}</div>`
+        : `<div class="popup-ok">No satellite disagreement flags</div>`;
+
+      return `
+        <div class="popup-box">
+          ${imgTag}
+          <div><strong>Rank #${rec.rank}</strong> (Score: ${fmtNum(rec.priority_score)})</div>
+          <div><strong>Site:</strong> ${escapeHtml(rec.site_id)} | <strong>Photo:</strong> ${escapeHtml(rec.photo_id)}</div>
+          <div><strong>Date:</strong> ${escapeHtml(rec.date || "N/A")}</div>
+          <div><strong>Structure:</strong> ${escapeHtml(structLabel)} (conf: ${fmtNum(rec.confidence)}, hand: ${escapeHtml(rec.hand_structure || "N/A")})</div>
+          <div><strong>Condition:</strong> ${escapeHtml(condLabel)} (conf: ${fmtNum(rec.condition_confidence)}, hand: ${escapeHtml(rec.hand_condition || "N/A")})</div>
+          <div><strong>Satellite:</strong> NDVI=${fmtNum(rec.ndvi)}, NDWI=${fmtNum(rec.ndwi)}, MNDWI=${fmtNum(rec.mndwi)}</div>
+          <div><strong>Change:</strong> dNDVI=${fmtNum(rec.ndvi_change)}, dNDWI=${fmtNum(rec.ndwi_change)} | Landuse: ${escapeHtml(rec.landuse || "N/A")}</div>
+          ${flagBlock}
+        </div>
+      `;
+    }
+
+    function renderMarkers(records, mode) {
+      if (!map || !markersLayer) return;
+      markersLayer.clearLayers();
+      for (const rec of records) {
+        const color = markerColor(rec, mode);
+        const marker = L.circleMarker([rec.lat, rec.lon], {
+          radius: rec.is_flagged ? 9 : 7,
+          color: rec.is_flagged ? "#991b1b" : "#0f172a",
+          weight: rec.is_flagged ? 2.5 : 1.3,
+          fillColor: color,
+          fillOpacity: 0.9
+        });
+        marker.bindPopup(buildPopupHtml(rec));
+        marker.addTo(markersLayer);
+        markerById[rec.photo_id] = marker;
+      }
+    }
+
+    function renderRankedList(records) {
+      const container = document.getElementById("ranked-list");
+      if (!records.length) {
+        container.innerHTML = `<div style="font-size:0.85rem;color:#64748b;">No photo records available yet.</div>`;
+        return;
+      }
+      container.innerHTML = records.map((rec) => {
+        const structLabel = rec.pred_structure || rec.hand_structure || "N/A";
+        const condLabel = rec.pred_condition || rec.hand_condition || "N/A";
+        const flagTag = rec.is_flagged ? `<span class="flag-pill">FLAGGED</span>` : "";
+        return `
+          <div class="rank-item ${rec.is_flagged ? "flagged" : ""}" data-photo-id="${escapeHtml(rec.photo_id)}">
+            <div class="rank-head">
+              <span>#${rec.rank} ${escapeHtml(rec.site_id)} (${escapeHtml(rec.photo_id)})</span>
+              <span>${fmtNum(rec.priority_score)} pts ${flagTag}</span>
+            </div>
+            <div>${escapeHtml(structLabel)} | ${escapeHtml(condLabel)}</div>
+            <div style="color:#64748b;font-size:0.75rem;">${escapeHtml((rec.score_reasons || []).join(", ") || "Baseline")}</div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".rank-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          const pid = el.getAttribute("data-photo-id");
+          const marker = markerById[pid];
+          if (marker && map) {
+            if (!map.hasLayer(markersLayer)) {
+              map.addLayer(markersLayer);
+              document.getElementById("toggle-interventions").checked = true;
+            }
+            map.setView(marker.getLatLng(), Math.max(map.getZoom(), 15));
+            marker.openPopup();
+          }
+        });
+      });
+    }
+
+    function setupOverlayToggles(overlays) {
+      const toggleContainer = document.getElementById("layer-toggles");
+      const order = ["landuse", "ndvi", "ndwi", "change", "enhanced"];
+      for (const key of order) {
+        const meta = overlays[key];
+        if (!meta) continue;
+        const labelEl = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = `toggle-overlay-${key}`;
+
+        if (!meta.available || !meta.url || !meta.bounds) {
+          checkbox.disabled = true;
+          labelEl.classList.add("disabled");
+          labelEl.appendChild(checkbox);
+          labelEl.appendChild(document.createTextNode(` ${meta.label} (unavailable)`));
+        } else {
+          const layer = L.imageOverlay(meta.url, meta.bounds, { opacity: 0.75 });
+          overlayLayers[key] = layer;
+          checkbox.addEventListener("change", () => {
+            if (!map) return;
+            if (checkbox.checked) layer.addTo(map);
+            else map.removeLayer(layer);
+          });
+          labelEl.appendChild(checkbox);
+          labelEl.appendChild(document.createTextNode(` ${meta.label}`));
+        }
+        toggleContainer.appendChild(labelEl);
+      }
+    }
+
+    async function initDashboard() {
+      const resp = await fetch("/api/data");
+      const data = await resp.json();
+      currentData = data;
+
+      if (data.is_dummy) {
+        document.getElementById("dummy-badge").style.display = "inline-block";
+      }
+      if (data.missing_files && data.missing_files.length > 0) {
+        const banner = document.getElementById("status-banner");
+        banner.style.display = "block";
+        banner.textContent = data.status_message;
+      }
+
+      document.getElementById("stat-photos").textContent = data.summary.total_photos || 0;
+      document.getElementById("stat-sites").textContent = data.summary.unique_sites || 0;
+      document.getElementById("stat-flagged").textContent = data.summary.flagged_photos || 0;
+
+      const s = data.scoring_rule || {};
+      document.getElementById("scoring-rule-text").textContent =
+        `Flagged (+${s.flag_weight}), Damaged (+${s.damaged_weight}) / Silted (+${s.silted_weight}), ` +
+        `Confidence < ${s.low_confidence_threshold} (+${s.low_confidence_weight}), ` +
+        `Max |dNDVI, dNDWI| >= ${s.large_change_threshold} (+${s.large_change_weight}).`;
+
+      renderLegend(currentColorMode);
+      renderRankedList(data.records || []);
+
+      if (typeof L === "undefined") {
+        document.getElementById("map").innerHTML =
+          "<p style='padding:20px;color:#475569;'>Leaflet map library could not load (offline environment).</p>";
+        return;
+      }
+
+      map = L.map("map").setView([12.91, 77.51], 14);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+
+      const boundsGroup = L.featureGroup();
+      if (data.watershed) {
+        watershedLayer = L.geoJSON(data.watershed, {
+          style: { color: "#0f172a", weight: 2, dashArray: "5,4", fillOpacity: 0.05 }
+        }).addTo(map);
+        boundsGroup.addLayer(watershedLayer);
+      }
+      if (data.drainage) {
+        drainageLayer = L.geoJSON(data.drainage, {
+          style: { color: "#0284c7", weight: 2.5 }
+        }).addTo(map);
+        boundsGroup.addLayer(drainageLayer);
+      }
+
+      markersLayer = L.layerGroup().addTo(map);
+      renderMarkers(data.records || [], currentColorMode);
+
+      if (data.records && data.records.length) {
+        const pts = L.featureGroup(Object.values(markerById));
+        boundsGroup.addLayer(pts);
+      }
+      if (boundsGroup.getLayers().length > 0) {
+        map.fitBounds(boundsGroup.getBounds().pad(0.1));
+      }
+
+      document.getElementById("toggle-watershed").addEventListener("change", (ev) => {
+        if (!watershedLayer) return;
+        if (ev.target.checked) watershedLayer.addTo(map);
+        else map.removeLayer(watershedLayer);
+      });
+      document.getElementById("toggle-drainage").addEventListener("change", (ev) => {
+        if (!drainageLayer) return;
+        if (ev.target.checked) drainageLayer.addTo(map);
+        else map.removeLayer(drainageLayer);
+      });
+      document.getElementById("toggle-interventions").addEventListener("change", (ev) => {
+        if (!markersLayer) return;
+        if (ev.target.checked) markersLayer.addTo(map);
+        else map.removeLayer(markersLayer);
+      });
+
+      setupOverlayToggles(data.overlays || {});
+    }
+
+    document.querySelectorAll("input[name='color-mode']").forEach((radio) => {
+      radio.addEventListener("change", (ev) => {
+        currentColorMode = ev.target.value;
+        renderLegend(currentColorMode);
+        if (currentData) renderMarkers(currentData.records || [], currentColorMode);
+      });
+    });
+
+    document.getElementById("btn-export-maps").addEventListener("click", async () => {
+      const statusEl = document.getElementById("export-status");
+      statusEl.textContent = "Exporting PNG maps...";
+      const res = await fetch("/api/export-maps", { method: "POST" });
+      const payload = await res.json();
+      statusEl.textContent = `Exported ${payload.exported_count} PNG maps`;
+    });
+
+    initDashboard().catch((err) => {
+      console.error("Dashboard initialization failed:", err);
+      const banner = document.getElementById("status-banner");
+      banner.style.display = "block";
+      banner.textContent = "Failed to load dashboard data: " + err.message;
+    });
+  </script>
+</body>
+</html>

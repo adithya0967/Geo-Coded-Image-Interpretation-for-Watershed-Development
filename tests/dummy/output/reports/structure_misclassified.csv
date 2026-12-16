@@ -1,0 +1,8 @@
+photo_id,site_id,image_path,true_label,predicted_label,confidence
+dummy_001,site_01,C:\Users\Adithya TS\Desktop\GitHub\Geo-Coded-Image-Interpretation-for-Watershed-Development\tests\dummy\photos\dummy_001.jpg,check_dam,farm_pond,0.274
+dummy_002,site_01,C:\Users\Adithya TS\Desktop\GitHub\Geo-Coded-Image-Interpretation-for-Watershed-Development\tests\dummy\photos\dummy_002.jpg,farm_pond,trench,0.4353
+dummy_003,site_01,C:\Users\Adithya TS\Desktop\GitHub\Geo-Coded-Image-Interpretation-for-Watershed-Development\tests\dummy\photos\dummy_003.jpg,trench,drainage_line,0.3231
+dummy_004,site_01,C:\Users\Adithya TS\Desktop\GitHub\Geo-Coded-Image-Interpretation-for-Watershed-Development\tests\dummy\photos\dummy_004.jpg,other,farm_pond,0.6718
+dummy_006,site_02,C:\Users\Adithya TS\Desktop\GitHub\Geo-Coded-Image-Interpretation-for-Watershed-Development\tests\dummy\photos\dummy_006.jpg,farm_pond,check_dam,0.3024
+dummy_007,site_02,C:\Users\Adithya TS\Desktop\GitHub\Geo-Coded-Image-Interpretation-for-Watershed-Development\tests\dummy\photos\dummy_007.jpg,drainage_line,trench,0.3407
+dummy_008,site_02,C:\Users\Adithya TS\Desktop\GitHub\Geo-Coded-Image-Interpretation-for-Watershed-Development\tests\dummy\photos\dummy_008.jpg,other,farm_pond,0.405

@@ -1,0 +1,22 @@
+*** DUMMY TEST OUTPUT ONLY - DO NOT REPORT AS REAL PROJECT ACCURACY ***
+
+Classifier: condition
+Test sites (held out): site_01, site_02
+Test photo count: 7
+Unseen-site accuracy: 0.7143
+
+Class counts (all labelled photos):
+  - intact: 9
+  - damaged: 6
+  - silted: 6
+
+Classification report:
+              precision    recall  f1-score   support
+
+      intact       0.67      0.67      0.67         3
+     damaged       1.00      1.00      1.00         2
+      silted       0.50      0.50      0.50         2
+
+    accuracy                           0.71         7
+   macro avg       0.72      0.72      0.72         7
+weighted avg       0.71      0.71      0.71         7

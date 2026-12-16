@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "stream_order": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.502,
+            12.918
+          ],
+          [
+            77.51,
+            12.91
+          ],
+          [
+            77.519,
+            12.902
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stream_order": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.518,
+            12.919
+          ],
+          [
+            77.51,
+            12.91
+          ]
+        ]
+      }
+    }
+  ]
+}

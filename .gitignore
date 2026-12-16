@@ -1,0 +1,27 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+.pytest_cache/
+
+# Large data and raster outputs (per BUILD_GUIDE.md)
+data/raw/
+data/processed/
+
+# Model weights and large binary artifacts
+*.keras
+*.h5
+*.pth
+*.pt
+*.onnx
+models/
+
+# OS / IDE / environment
+.DS_Store
+Thumbs.db
+.env
+.vscode/
+.idea/

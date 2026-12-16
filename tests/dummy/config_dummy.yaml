@@ -1,0 +1,90 @@
+# Dummy configuration for automated testing ONLY (uses tests/dummy/ exclusively)
+
+paths:
+  photos_geojson: "tests/dummy/photos.geojson"
+  photos_dir: "tests/dummy/photos"
+  samples_csv: "tests/dummy/samples.csv"
+  predictions_csv: "tests/dummy/output/predictions.csv"
+  flags_csv: "tests/dummy/output/flags.csv"
+  watershed_geojson: "tests/dummy/watershed.geojson"
+  drainage_geojson: "tests/dummy/drainage.geojson"
+  processed_dir: "tests/dummy/rasters"
+  enhanced_dir: "tests/dummy/output/enhanced"
+  models_dir: "tests/dummy/output/models"
+  structure_model: "tests/dummy/output/models/structure_mobilenetv2.keras"
+  condition_model: "tests/dummy/output/models/condition_mobilenetv2.keras"
+  reports_dir: "tests/dummy/output/reports"
+  overlays_dir: "tests/dummy/output/overlays"
+  rasters:
+    ndvi: "tests/dummy/rasters/ndvi.tif"
+    ndwi: "tests/dummy/rasters/ndwi.tif"
+    mndwi: "tests/dummy/rasters/mndwi.tif"
+    landuse: "tests/dummy/rasters/landuse.tif"
+    ndvi_change: "tests/dummy/rasters/ndvi_change.tif"
+    ndwi_change: "tests/dummy/rasters/ndwi_change.tif"
+    rgb_nir_scene: "tests/dummy/rasters/s2_rgbnir.tif"
+
+labels:
+  structure:
+    - "check_dam"
+    - "farm_pond"
+    - "trench"
+    - "drainage_line"
+    - "other"
+  condition:
+    - "intact"
+    - "damaged"
+    - "silted"
+  landuse:
+    - "water"
+    - "vegetation"
+    - "crop_or_open"
+    - "built_up"
+    - "barren"
+
+model:
+  image_size: [96, 96]
+  batch_size: 8
+  test_size: 0.3
+  n_cv_splits: 3
+  random_state: 42
+  min_samples_per_class: 30
+  epochs_frozen: 1
+  epochs_finetune: 1
+  fine_tune_at: 100
+  learning_rate_frozen: 0.001
+  learning_rate_finetune: 0.00001
+
+flags:
+  low_confidence_threshold: 0.60
+  water_structures:
+    - "check_dam"
+    - "farm_pond"
+  water_min_ndwi: 0.05
+  water_min_mndwi: 0.05
+  vegetation_structures:
+    - "trench"
+    - "drainage_line"
+  vegetation_min_ndvi: 0.20
+  silted_or_damaged_conditions:
+    - "silted"
+    - "damaged"
+  min_expected_change_for_degraded: 0.05
+  large_change_threshold: 0.15
+
+dashboard:
+  host: "127.0.0.1"
+  port: 5000
+  scoring:
+    flag_weight: 3.0
+    damaged_weight: 2.5
+    silted_weight: 2.0
+    low_confidence_threshold: 0.60
+    low_confidence_weight: 1.5
+    large_change_threshold: 0.15
+    large_change_weight: 1.5
+
+enhance:
+  scale_factor: 4
+  model_name: "SEN2SR"
+  allow_index_computation: false

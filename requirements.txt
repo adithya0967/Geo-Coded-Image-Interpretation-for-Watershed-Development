@@ -1,0 +1,13 @@
+rasterio
+geopandas
+numpy
+pandas
+pillow
+pyproj
+scikit-learn
+tensorflow
+flask
+matplotlib
+pyyaml
+fpdf2
+pytest

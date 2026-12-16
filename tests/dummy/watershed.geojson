@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dummy Watershed"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.5,
+              12.9
+            ],
+            [
+              77.522,
+              12.9
+            ],
+            [
+              77.522,
+              12.922
+            ],
+            [
+              77.5,
+              12.922
+            ],
+            [
+              77.5,
+              12.9
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

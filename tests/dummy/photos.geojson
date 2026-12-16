@@ -1,0 +1,486 @@
+{
+  "type": "FeatureCollection",
+  "name": "dummy_photos",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.504,
+          12.904
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_001",
+        "site_id": "site_01",
+        "date": "2026-01-10",
+        "lat": 12.904,
+        "lon": 77.504,
+        "file": "dummy_001.jpg",
+        "structure": "check_dam",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.505,
+          12.905
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_002",
+        "site_id": "site_01",
+        "date": "2026-01-10",
+        "lat": 12.905,
+        "lon": 77.505,
+        "file": "dummy_002.jpg",
+        "structure": "farm_pond",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.506,
+          12.906
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_003",
+        "site_id": "site_01",
+        "date": "2026-01-10",
+        "lat": 12.906,
+        "lon": 77.506,
+        "file": "dummy_003.jpg",
+        "structure": "trench",
+        "condition": "damaged"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.507,
+          12.907
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_004",
+        "site_id": "site_01",
+        "date": "2026-01-10",
+        "lat": 12.907,
+        "lon": 77.507,
+        "file": "dummy_004.jpg",
+        "structure": "other",
+        "condition": "silted"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.508,
+          12.908
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_005",
+        "site_id": "site_02",
+        "date": "2026-01-12",
+        "lat": 12.908,
+        "lon": 77.508,
+        "file": "dummy_005.jpg",
+        "structure": "check_dam",
+        "condition": "damaged"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.509,
+          12.909
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_006",
+        "site_id": "site_02",
+        "date": "2026-01-12",
+        "lat": 12.909,
+        "lon": 77.509,
+        "file": "dummy_006.jpg",
+        "structure": "farm_pond",
+        "condition": "silted"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.51,
+          12.91
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_007",
+        "site_id": "site_02",
+        "date": "2026-01-12",
+        "lat": 12.91,
+        "lon": 77.51,
+        "file": "dummy_007.jpg",
+        "structure": "drainage_line",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.511,
+          12.911
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_008",
+        "site_id": "site_02",
+        "date": "2026-01-12",
+        "lat": 12.911,
+        "lon": 77.511,
+        "file": "dummy_008.jpg",
+        "structure": "other",
+        "condition": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.504,
+          12.912
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_009",
+        "site_id": "site_03",
+        "date": "2026-01-15",
+        "lat": 12.912,
+        "lon": 77.504,
+        "file": "dummy_009.jpg",
+        "structure": "check_dam",
+        "condition": "silted"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.505,
+          12.913
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_010",
+        "site_id": "site_03",
+        "date": "2026-01-15",
+        "lat": 12.913,
+        "lon": 77.505,
+        "file": "dummy_010.jpg",
+        "structure": "trench",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.506,
+          12.914
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_011",
+        "site_id": "site_03",
+        "date": "2026-01-15",
+        "lat": 12.914,
+        "lon": 77.506,
+        "file": "dummy_011.jpg",
+        "structure": "drainage_line",
+        "condition": "damaged"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.507,
+          12.915
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_012",
+        "site_id": "site_03",
+        "date": "2026-01-15",
+        "lat": 12.915,
+        "lon": 77.507,
+        "file": "dummy_012.jpg",
+        "structure": "other",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.512,
+          12.904
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_013",
+        "site_id": "site_04",
+        "date": "2026-01-18",
+        "lat": 12.904,
+        "lon": 77.512,
+        "file": "dummy_013.jpg",
+        "structure": "check_dam",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.513,
+          12.905
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_014",
+        "site_id": "site_04",
+        "date": "2026-01-18",
+        "lat": 12.905,
+        "lon": 77.513,
+        "file": "dummy_014.jpg",
+        "structure": "farm_pond",
+        "condition": "damaged"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.514,
+          12.906
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_015",
+        "site_id": "site_04",
+        "date": "2026-01-18",
+        "lat": 12.906,
+        "lon": 77.514,
+        "file": "dummy_015.jpg",
+        "structure": "trench",
+        "condition": "silted"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.515,
+          12.907
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_016",
+        "site_id": "site_04",
+        "date": "2026-01-18",
+        "lat": 12.907,
+        "lon": 77.515,
+        "file": "dummy_016.jpg",
+        "structure": "drainage_line",
+        "condition": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.512,
+          12.912
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_017",
+        "site_id": "site_05",
+        "date": "2026-01-20",
+        "lat": 12.912,
+        "lon": 77.512,
+        "file": "dummy_017.jpg",
+        "structure": "check_dam",
+        "condition": "damaged"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.513,
+          12.913
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_018",
+        "site_id": "site_05",
+        "date": "2026-01-20",
+        "lat": 12.913,
+        "lon": 77.513,
+        "file": "dummy_018.jpg",
+        "structure": "farm_pond",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.514,
+          12.914
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_019",
+        "site_id": "site_05",
+        "date": "2026-01-20",
+        "lat": 12.914,
+        "lon": 77.514,
+        "file": "dummy_019.jpg",
+        "structure": "trench",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.515,
+          12.915
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_020",
+        "site_id": "site_05",
+        "date": "2026-01-20",
+        "lat": 12.915,
+        "lon": 77.515,
+        "file": "dummy_020.jpg",
+        "structure": "drainage_line",
+        "condition": "silted"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.516,
+          12.916
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_021",
+        "site_id": "site_06",
+        "date": "2026-01-22",
+        "lat": 12.916,
+        "lon": 77.516,
+        "file": "dummy_021.jpg",
+        "structure": "farm_pond",
+        "condition": "silted"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.517,
+          12.917
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_022",
+        "site_id": "site_06",
+        "date": "2026-01-22",
+        "lat": 12.917,
+        "lon": 77.517,
+        "file": "dummy_022.jpg",
+        "structure": "trench",
+        "condition": "damaged"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.518,
+          12.918
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_023",
+        "site_id": "site_06",
+        "date": "2026-01-22",
+        "lat": 12.918,
+        "lon": 77.518,
+        "file": "dummy_023.jpg",
+        "structure": "drainage_line",
+        "condition": "intact"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.519,
+          12.919
+        ]
+      },
+      "properties": {
+        "photo_id": "dummy_024",
+        "site_id": "site_06",
+        "date": "2026-01-22",
+        "lat": 12.919,
+        "lon": 77.519,
+        "file": "dummy_024.jpg",
+        "structure": "other",
+        "condition": ""
+      }
+    }
+  ]
+}

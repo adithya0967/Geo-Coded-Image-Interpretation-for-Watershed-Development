@@ -10,6 +10,7 @@ __pycache__/
 # Large data and raster outputs (per BUILD_GUIDE.md)
 data/raw/
 data/processed/
+tests/dummy/output/
 
 # Model weights and large binary artifacts
 *.keras

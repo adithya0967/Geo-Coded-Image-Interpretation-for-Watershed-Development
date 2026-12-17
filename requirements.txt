@@ -11,3 +11,5 @@ matplotlib
 pyyaml
 fpdf2
 pytest
+sen2sr
+mlstac

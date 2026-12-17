@@ -1,0 +1,9 @@
+{
+  "model_name": "SEN2SR",
+  "scale_factor": 4,
+  "source_scene": "C:\\Users\\Adithya TS\\Desktop\\GitHub\\Geo-Coded-Image-Interpretation-for-Watershed-Development\\tests\\dummy\\rasters\\s2_rgbnir.tif",
+  "enhanced_geotiff": "C:\\Users\\Adithya TS\\Desktop\\GitHub\\Geo-Coded-Image-Interpretation-for-Watershed-Development\\tests\\dummy\\output\\enhanced\\enhanced_rgbnir.tif",
+  "visual_aid_only": true,
+  "allow_index_computation": false,
+  "is_dummy": true
+}

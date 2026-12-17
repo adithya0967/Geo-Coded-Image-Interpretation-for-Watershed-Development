@@ -1,0 +1,7 @@
+photo_id,site_id,structure,condition,visual_check_status,hallucinated_detail_notes
+dummy_001,site_01,check_dam,intact,pending_human_review,
+dummy_002,site_01,farm_pond,intact,pending_human_review,
+dummy_003,site_01,trench,damaged,pending_human_review,
+dummy_004,site_01,other,silted,pending_human_review,
+dummy_005,site_02,check_dam,damaged,pending_human_review,
+dummy_006,site_02,farm_pond,silted,pending_human_review,

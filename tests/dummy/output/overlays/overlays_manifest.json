@@ -69,10 +69,19 @@
   },
   "enhanced": {
     "layer": "enhanced",
-    "label": "Enhanced Imagery (Stage 5 \u2014 visual aid only)",
-    "filename": null,
-    "url": null,
-    "bounds": null,
-    "available": false
+    "label": "Enhanced Imagery (Visual Aid Only)",
+    "filename": "enhanced.png",
+    "url": "/overlays/enhanced.png",
+    "bounds": [
+      [
+        12.9,
+        77.5
+      ],
+      [
+        12.922,
+        77.522
+      ]
+    ],
+    "available": true
   }
 }
